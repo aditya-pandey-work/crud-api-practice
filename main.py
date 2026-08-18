@@ -20,7 +20,7 @@ def create_user(user: UserCreate = Body(...), db: Session = Depends(get_db)):
     return db_user
 
 
-@app.get("/users", response_model=list[UserResponse])
+@app.get("/user", response_model=list[UserResponse])
 def get_users(db: Session = Depends(get_db)):
     return db.query(User).all()
 
